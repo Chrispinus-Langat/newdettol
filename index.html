@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07100d" />
+    <meta name="description" content="Dettol — The Shield of Tomorrow. A cinematic journey through a complete protection ecosystem." />
+    <title>Dettol — The Shield of Tomorrow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --ink: #06100d;
+        --ink-2: #0b1713;
+        --panel: rgba(12, 27, 22, .66);
+        --panel-strong: #10271f;
+        --acid: #ccff3d;
+        --acid-2: #91d62c;
+        --mist: #d9e5dd;
+        --muted: #8d9b92;
+        --red: #ff4f47;
+        --line: rgba(204,255,61,.18);
+        --mono: "DM Mono", monospace;
+        --sans: "Manrope", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; background: var(--ink); }
+      body { margin: 0; background: var(--ink); color: var(--mist); font-family: var(--sans); overflow-x: hidden; }
+      body::selection { background: var(--acid); color: var(--ink); }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      .grain, .grid, .orb, .scanline { pointer-events:none; position: fixed; inset:0; z-index: 10; }
+      .grain { opacity:.08; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); mix-blend-mode:screen; }
+      .grid { opacity:.12; background-image:linear-gradient(rgba(204,255,61,.08) 1px, transparent 1px),linear-gradient(90deg, rgba(204,255,61,.08) 1px, transparent 1px); background-size:72px 72px; mask-image:linear-gradient(to bottom, black, transparent 75%); }
+      .orb { inset:auto -18vw 25vh auto; width:42vw; height:42vw; background:radial-gradient(circle, rgba(94,200,70,.16), transparent 65%); filter:blur(28px); animation: drift 13s ease-in-out infinite alternate; }
+      .scanline { height:1px; inset:12vh 0 auto; background:linear-gradient(90deg,transparent,var(--acid),transparent); opacity:.18; animation: scan 9s linear infinite; }
+      @keyframes drift { to { transform:translate(-12vw, 14vh) scale(1.12); } }
+      @keyframes scan { from { top:10vh; } to { top:92vh; } }
+      .progress { position:fixed; inset:0 0 auto 0; height:3px; background:var(--acid); transform-origin:left; transform:scaleX(0); z-index:100; box-shadow:0 0 18px var(--acid); }
+      .topbar { position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:22px clamp(20px,4vw,64px); mix-blend-mode:screen; }
+      .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.18em; font-size:13px; }
+      .brand-mark { width:28px; height:28px; border:1px solid var(--acid); border-radius:8px 14px 8px 14px; transform:rotate(45deg); display:grid; place-items:center; box-shadow:0 0 16px rgba(204,255,61,.45); }
+      .brand-mark span { display:block; width:10px; height:10px; border:1px solid var(--acid); border-radius:50%; }
+      .status { font:11px var(--mono); color:var(--acid); letter-spacing:.08em; display:flex; gap:12px; align-items:center; }
+      .status i { width:7px; height:7px; border-radius:50%; background:var(--acid); box-shadow:0 0 12px var(--acid); animation:pulse 1.8s infinite; }
+      @keyframes pulse { 50% { opacity:.35; transform:scale(.65); } }
+      .audio { background:transparent; color:var(--mist); border:1px solid rgba(217,229,221,.22); padding:10px 13px; border-radius:99px; cursor:pointer; font:11px var(--mono); letter-spacing:.1em; transition:.25s; }
+      .audio:hover, .audio.active { color:var(--acid); border-color:var(--acid); box-shadow:0 0 20px rgba(204,255,61,.15); }
+      main { position:relative; z-index:2; }
+      section { position:relative; min-height:100vh; padding:clamp(110px, 14vw, 180px) clamp(20px, 7vw, 120px); overflow:hidden; }
+      .hero { min-height:100svh; display:flex; align-items:flex-end; padding-bottom:clamp(70px,9vw,120px); background-image:radial-gradient(circle at 76% 42%, rgba(75,148,74,.22), transparent 28%), linear-gradient(90deg, rgba(6,16,13,.98) 0%, rgba(6,16,13,.78) 43%, rgba(6,16,13,.32) 100%); background-size:cover; background-position:center; }
+      .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, var(--ink) 0%, transparent 25%, rgba(6,16,13,.22) 100%); }
+      .hero-content { position:relative; z-index:1; max-width:870px; }
+      .hero-brandline { display:flex; align-items:center; gap:12px; margin-bottom:20px; color:#eaf5ee; font-weight:800; letter-spacing:.22em; font-size:clamp(16px,2vw,24px); }
+      .hero-brandline span { color:var(--acid); font:10px var(--mono); letter-spacing:.16em; border:1px solid var(--line); padding:7px 9px; }
+      .shield-bubble { position:absolute; z-index:0; right:5vw; top:50%; width:min(49vw,680px); height:min(34vw,470px); transform:translateY(-50%); border:1px solid rgba(217,247,255,.72); border-bottom:0; border-radius:50% 50% 0 0 / 100% 100% 0 0; background:radial-gradient(ellipse at 27% 16%, rgba(255,255,255,.86), transparent 5%), radial-gradient(ellipse at 67% 26%, rgba(255,177,248,.26), transparent 18%), radial-gradient(ellipse at 28% 60%, rgba(115,255,227,.2), transparent 25%), radial-gradient(ellipse at 72% 72%, rgba(255,221,102,.18), transparent 24%), radial-gradient(ellipse at 50% 38%, rgba(223,253,255,.09), rgba(92,194,190,.05) 38%, rgba(17,45,49,.12) 72%, transparent 82%); box-shadow:inset 0 12px 30px rgba(255,255,255,.22), inset 0 -10px 25px rgba(98,238,219,.14), 0 0 75px rgba(119,239,224,.16); animation:domeFloat 8s ease-in-out infinite; backdrop-filter:blur(1px); }
+      .shield-bubble::before, .shield-bubble::after { content:""; position:absolute; inset:5% 5% 0; border:1px solid rgba(179,242,255,.38); border-bottom:0; border-radius:50% 50% 0 0 / 100% 100% 0 0; background:linear-gradient(126deg, transparent 25%, rgba(255,255,255,.18) 34%, transparent 42%, rgba(236,133,255,.1) 64%, transparent 73%); mix-blend-mode:screen; animation:domeSpin 24s linear infinite; }
+      .shield-bubble::after { inset:15% 15% 0; border-style:dashed; border-color:rgba(204,255,61,.28); opacity:.6; animation-direction:reverse; animation-duration:17s; background:none; }
+      .bubble-base { position:absolute; left:-8%; right:-8%; bottom:-13px; height:25px; border:1px solid rgba(188,251,255,.72); border-radius:50%; background:radial-gradient(ellipse, rgba(117,236,221,.24), rgba(255,174,238,.1) 34%, rgba(6,16,13,.04) 62%, transparent 74%); box-shadow:0 0 24px rgba(104,233,220,.28); }
+      .bubble-base::after { content:""; position:absolute; left:10%; right:10%; top:50%; height:1px; background:linear-gradient(90deg, transparent, rgba(224,255,255,.9), rgba(204,255,61,.65), transparent); box-shadow:0 0 16px rgba(181,255,241,.7); }
+      .bubble-core { position:absolute; left:35%; top:38%; width:30%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 34% 26%, rgba(255,255,255,.75), rgba(143,255,230,.14) 18%, rgba(246,149,242,.1) 39%, rgba(10,33,36,.12) 62%, transparent 74%); border:1px solid rgba(218,255,255,.72); box-shadow:0 0 50px rgba(150,255,235,.23), inset 0 0 50px rgba(255,255,255,.12); display:grid; place-items:center; }
+      .bubble-core::before { content:""; position:absolute; width:20%; height:20%; border:1px solid rgba(226,255,249,.9); transform:rotate(45deg); box-shadow:0 0 20px rgba(171,255,234,.8); }
+      .bubble-label { position:absolute; right:4%; bottom:13%; padding:9px 12px; border:1px solid rgba(204,255,61,.3); background:rgba(6,16,13,.65); color:var(--acid); font:10px var(--mono); letter-spacing:.14em; }
+      @keyframes domeFloat { 50% { transform:translateY(calc(-50% - 12px)) scale(1.018); } }
+      @keyframes domeSpin { to { transform:rotate(360deg); } }
+      .eyebrow { font:11px var(--mono); text-transform:uppercase; letter-spacing:.18em; color:var(--acid); display:flex; align-items:center; gap:10px; margin-bottom:24px; }
+      .eyebrow::before { content:""; display:block; width:38px; height:1px; background:var(--acid); box-shadow:0 0 10px var(--acid); }
+      h1,h2,h3,p { margin:0; }
+      h1 { font-size:clamp(58px, 10vw, 148px); line-height:.9; letter-spacing:-.075em; max-width:900px; font-weight:800; color:#eaf5ee; }
+      h1 em { color:var(--acid); font-style:normal; }
+      .hero-copy { margin-top:32px; max-width:530px; color:#b3c2b8; font-size:clamp(15px, 1.5vw, 18px); line-height:1.7; }
+      .hero-bottom { display:flex; gap:24px; align-items:center; margin-top:44px; flex-wrap:wrap; }
+      .cta { background:var(--acid); color:var(--ink); padding:16px 22px; border-radius:5px; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; transition:.25s; box-shadow:0 0 26px rgba(204,255,61,.2); }
+      .cta:hover { transform:translateY(-3px); box-shadow:0 14px 36px rgba(204,255,61,.26); }
+      .ghost { color:var(--mist); font:11px var(--mono); letter-spacing:.1em; }
+      .hero-readout { margin-left:auto; position:absolute; right:0; bottom:0; width:210px; font:10px var(--mono); color:#9bb3a3; border-left:1px solid var(--line); padding-left:15px; display:grid; gap:9px; }
+      .hero-readout strong { color:var(--acid); font-weight:400; }
+      .hero-range { position:relative; z-index:1; display:flex; align-items:flex-end; gap:6px; margin-top:28px; max-width:520px; }
+      .hero-range-item { width:58px; height:58px; display:grid; place-items:center; border:1px solid rgba(217,229,221,.18); background:rgba(6,16,13,.62); border-radius:50%; transition:.25s; }
+      .hero-range-item:hover { border-color:var(--acid); transform:translateY(-5px); box-shadow:0 0 18px rgba(204,255,61,.18); }
+      .hero-range-item img { width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 5px 7px rgba(0,0,0,.45)); }
+      .hero-range-label { margin-left:8px; color:var(--muted); font:10px var(--mono); letter-spacing:.08em; line-height:1.5; max-width:150px; }
+      .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:52px; }
+      .kicker { font:11px var(--mono); letter-spacing:.17em; color:var(--acid); text-transform:uppercase; margin-bottom:15px; }
+      h2 { font-size:clamp(38px, 6vw, 80px); line-height:.97; letter-spacing:-.07em; max-width:700px; }
+      .section-intro { color:var(--muted); line-height:1.7; max-width:360px; font-size:14px; }
+      .signal { position:absolute; top:84px; right:7vw; color:var(--acid); font:10px var(--mono); border:1px solid var(--line); padding:8px 10px; background:rgba(6,16,13,.4); }
+      .signal::before { content:""; display:inline-block; width:6px; height:6px; background:var(--red); border-radius:50%; margin-right:8px; box-shadow:0 0 10px var(--red); }
+      .ecosystem { background:linear-gradient(180deg, var(--ink), var(--ink-2)); }
+      .network { display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,100px); align-items:center; }
+      .network-visual { min-height:500px; border:1px solid var(--line); border-radius:50%; position:relative; display:grid; place-items:center; background:radial-gradient(circle, rgba(204,255,61,.07), transparent 51%); box-shadow:inset 0 0 70px rgba(204,255,61,.04); }
+      .network-visual::before, .network-visual::after { content:""; position:absolute; border:1px solid rgba(204,255,61,.1); border-radius:50%; }
+      .network-visual::before { inset:12%; } .network-visual::after { inset:27%; }
+      .network-core { width:150px; height:150px; border:1px solid var(--acid); border-radius:50%; display:grid; place-items:center; position:relative; box-shadow:0 0 50px rgba(204,255,61,.18); background:rgba(6,16,13,.78); }
+      .network-core::before { content:""; position:absolute; inset:-15px; border:1px dashed rgba(204,255,61,.38); border-radius:50%; animation:spin 18s linear infinite; }
+      .network-core span { text-align:center; font:11px var(--mono); color:var(--acid); letter-spacing:.15em; }
+      @keyframes spin { to { transform:rotate(360deg); } }
+      .node { position:absolute; width:100px; height:40px; background:var(--panel); border:1px solid rgba(217,229,221,.18); border-radius:4px; display:grid; place-items:center; font:10px var(--mono); color:#d5e3d9; cursor:pointer; transition:.25s; }
+      .node:hover, .node.active { border-color:var(--acid); color:var(--acid); transform:scale(1.06); box-shadow:0 0 24px rgba(204,255,61,.14); }
+      .n1{top:10%;left:38%}.n2{top:30%;right:-6%}.n3{bottom:13%;right:7%}.n4{bottom:4%;left:35%}.n5{bottom:30%;left:-7%}.n6{top:30%;left:-7%}
+      .node-line { position:absolute; width:38%; height:1px; background:linear-gradient(90deg,transparent,var(--acid)); transform-origin:left; opacity:.4; }
+      .l1{top:31%;left:43%;transform:rotate(-73deg)}.l2{top:47%;left:59%;transform:rotate(-12deg)}.l3{top:64%;left:59%;transform:rotate(25deg)}.l4{top:70%;left:46%;transform:rotate(92deg)}.l5{top:61%;left:42%;transform:rotate(160deg)}.l6{top:44%;left:39%;transform:rotate(188deg)}
+      .metric-list { display:grid; gap:18px; margin-top:28px; }
+      .metric { display:grid; grid-template-columns:75px 1fr; gap:18px; align-items:start; padding-top:17px; border-top:1px solid rgba(217,229,221,.12); }
+      .metric b { color:var(--acid); font-size:26px; letter-spacing:-.06em; }.metric span { color:var(--muted); font-size:12px; line-height:1.5; }
+      .products { background:var(--ink-2); }
+      .product-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+      .product-card { min-height:280px; border:1px solid rgba(217,229,221,.14); background:linear-gradient(145deg, rgba(19,45,35,.78), rgba(7,15,12,.8)); padding:24px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; transition:.35s; cursor:pointer; text-align:left; }
+      .product-card:hover, .product-card.selected { transform:translateY(-6px); border-color:var(--acid); background:linear-gradient(145deg, rgba(35,71,50,.88), rgba(7,15,12,.92)); box-shadow:0 22px 50px rgba(0,0,0,.22); }
+      .product-card::after { content:""; position:absolute; right:-30px; bottom:-50px; width:160px; height:160px; border:1px solid rgba(204,255,61,.18); border-radius:50%; box-shadow:0 0 0 22px rgba(204,255,61,.03),0 0 0 44px rgba(204,255,61,.02); }
+      .product-number { font:11px var(--mono); color:var(--acid); }.product-icon { width:62px; height:62px; margin-top:25px; color:var(--acid); }.product-photo { position:absolute; right:10px; top:34px; width:94px; height:144px; object-fit:contain; object-position:center; filter:drop-shadow(0 14px 18px rgba(0,0,0,.45)) saturate(1.06); transition:.35s; mix-blend-mode:screen; }.product-card:hover .product-photo,.product-card.selected .product-photo { transform:translateY(-7px) rotate(2deg) scale(1.05); }.product-card h3 { font-size:20px; letter-spacing:-.04em; max-width:180px; }.product-card p { font-size:12px; line-height:1.55; color:var(--muted); margin-top:10px; max-width:220px; }.product-card > span:last-child { position:relative; z-index:1; max-width:70%; }
+      .detail { margin-top:38px; border-top:1px solid var(--line); padding-top:26px; display:grid; grid-template-columns:1.1fr 1fr; gap:35px; align-items:start; }
+      .detail h3 { font-size:clamp(25px,3vw,40px); letter-spacing:-.05em; }.detail p { color:var(--muted); line-height:1.7; font-size:14px; max-width:570px; }.detail ul { list-style:none; padding:0; margin:0; display:grid; gap:10px; }.detail li { font:11px var(--mono); color:#b5c7ba; padding-left:17px; position:relative; }.detail li::before { content:"↳"; color:var(--acid); position:absolute; left:0; }
+      .lab { background:radial-gradient(circle at 80% 50%, rgba(76,153,95,.13), transparent 40%), var(--ink); }
+      .lab-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px, 8vw, 130px); align-items:center; }
+      .lab-copy p { margin-top:24px; color:var(--muted); line-height:1.8; max-width:450px; }
+      .lab-diagram { border:1px solid var(--line); padding:28px; background:rgba(12,27,22,.52); }
+      .lab-diagram svg { width:100%; height:auto; overflow:visible; }.diagram-copy { font:10px var(--mono); fill:#a8bdb0; letter-spacing:1px; }.diagram-acid { fill:var(--acid); }.diagram-line { stroke:var(--acid); stroke-width:1; opacity:.6; fill:none; stroke-dasharray:4 5; animation:dash 14s linear infinite; }.diagram-ring { stroke:rgba(204,255,61,.25); fill:none; }.diagram-red { fill:var(--red); }
+      @keyframes dash { to { stroke-dashoffset:-100; } }
+      .closing { min-height:75vh; display:grid; place-items:center; text-align:center; background:radial-gradient(circle at center, rgba(204,255,61,.08), transparent 35%), var(--ink); }
+      .closing h2 { max-width:950px; margin:auto; }.closing p { max-width:480px; margin:25px auto 32px; color:var(--muted); line-height:1.7; font-size:15px; }
+      footer { border-top:1px solid rgba(217,229,221,.1); padding:28px clamp(20px,7vw,120px); display:flex; justify-content:space-between; gap:20px; color:#6e7c72; font:10px var(--mono); letter-spacing:.08em; }
+      .reveal { opacity:0; transform:translateY(30px); transition:opacity .8s ease, transform .8s ease; }.reveal.visible { opacity:1; transform:none; }
+      @media(max-width:850px){ .topbar{padding:18px 18px}.status{display:none}.hero{background-position:62% center}.shield-bubble{right:-18vw;top:37%;width:86vw;height:58vw;opacity:.72}.hero-readout{position:relative;right:auto;bottom:auto;margin-top:40px;width:100%;border-left:0;border-top:1px solid var(--line);padding:14px 0 0;display:flex;justify-content:space-between}.network,.lab-grid,.detail{grid-template-columns:1fr}.network-visual{min-height:390px;max-width:500px}.product-grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-intro{margin-top:20px}.signal{top:84px;right:20px} }
+      @media(max-width:520px){ h1{font-size:57px}.hero{padding-left:20px;padding-right:20px}.hero-bottom{margin-top:30px}.shield-bubble{top:31%;right:-25vw;width:112vw;height:74vw;opacity:.58}.bubble-base{bottom:-10px}.bubble-label{font-size:8px}.product-grid{grid-template-columns:1fr}.product-card{min-height:235px}.product-photo{width:85px;height:128px}.network-visual{min-height:330px}.node{width:84px;font-size:9px}.n2{right:-10%}.n5,.n6{left:-10%} footer{display:block;line-height:1.8} }
+      @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+    </style>
+  </head>
+  <body>
+    <div class="progress" id="progress"></div><div class="grid"></div><div class="grain"></div><div class="orb"></div><div class="scanline"></div>
+    <header class="topbar"><a class="brand" href="#top"><span class="brand-mark"><span></span></span><span>DETTOL / FUTURE SYSTEMS</span></a><div class="status"><i></i> SHIELD NETWORK // ONLINE</div><button class="audio" id="audioBtn" aria-label="Toggle ambient audio">SOUND OFF</button></header>
+    <audio id="ambient" loop preload="none" src="media/shield-ambient.mp3"></audio>
+    <main id="top">
+      <section class="hero"><div class="shield-bubble" aria-hidden="true"><div class="bubble-core"></div><div class="bubble-base"></div><span class="bubble-label">SOAP BUBBLE / ACTIVE</span></div><div class="hero-content reveal"><div class="hero-brandline">DETTOL <span>COMPLETE PROTECTION</span></div><div class="eyebrow">Everyday hygiene and home protection / 01</div><h1>Protect every<br>layer of <em>life.</em></h1><p class="hero-copy">Meet the Dettol protection range: antiseptic liquid, hand sanitiser, soap, surface care, wipes and laundry sanitiser. One trusted system for clean hands, safer surfaces and fresher clothes.</p><div class="hero-bottom"><a class="cta" href="#products">Explore Dettol products ↗</a><span class="ghost">See the full range ↓</span></div><div class="hero-range" aria-label="Dettol product range"><a class="hero-range-item" href="#products" aria-label="Antiseptic Liquid"><img src="media/dettol-liquid.png" alt="" /></a><a class="hero-range-item" href="#products" aria-label="Hand Sanitizer"><img src="media/dettol-sanitizer.png" alt="" /></a><a class="hero-range-item" href="#products" aria-label="Antibacterial Soap"><img src="media/dettol-soap.jpg" alt="" /></a><a class="hero-range-item" href="#products" aria-label="Surface Spray"><img src="media/dettol-spray.png" alt="" /></a><a class="hero-range-item" href="#products" aria-label="Surface Wipes"><img src="media/dettol-wipes.png" alt="" /></a><a class="hero-range-item" href="#products" aria-label="Laundry Sanitizer"><img src="media/dettol-laundry.png" alt="" /></a><span class="hero-range-label">Six products.<br>One instinct: protect.</span></div><div class="hero-readout"><span>PRODUCT RANGE <strong>06</strong></span><span>GERM PROTECTION <strong>99.9%</strong></span><span>TRUSTED SINCE <strong>1933</strong></span></div></div></section>
+      <section class="ecosystem" id="ecosystem"><span class="signal">DETTOL RANGE / 06 PRODUCTS</span><div class="section-head reveal"><div><div class="kicker">02 / The Dettol protection system</div><h2>Six products.<br>Everyday confidence.</h2></div><p class="section-intro">Dettol brings trusted protection to the moments that matter: your hands, your home, your clothes and the surfaces you touch every day.</p></div><div class="network"><div class="network-visual reveal"><div class="node-line l1"></div><div class="node-line l2"></div><div class="node-line l3"></div><div class="node-line l4"></div><div class="node-line l5"></div><div class="node-line l6"></div><div class="network-core"><span>DETTOL<br>PRODUCT<br>RANGE</span></div><button class="node n1" data-product="0">01 / LIQUID</button><button class="node n2" data-product="1">02 / HANDS</button><button class="node n3" data-product="2">03 / SURFACE</button><button class="node n4" data-product="3">04 / SOAP</button><button class="node n5" data-product="4">05 / WIPES</button><button class="node n6" data-product="5">06 / LAUNDRY</button></div><div class="reveal"><div class="kicker">Why Dettol</div><h3 style="font-size:clamp(26px,3vw,43px);letter-spacing:-.06em;line-height:1.05">Protection for<br><span style="color:var(--acid)">the whole routine.</span></h3><div class="metric-list"><div class="metric"><b>99.9%</b><span>germ protection across selected products, helping keep daily routines cleaner.</span></div><div class="metric"><b>06</b><span>product categories covering personal hygiene, surfaces and laundry.</span></div><div class="metric"><b>90 yrs</b><span>of trusted Dettol protection, developed for modern everyday life.</span></div></div></div></div></section>
+      <section class="products" id="products"><div class="section-head reveal"><div><div class="kicker">03 / Shop the range</div><h2>Find your<br>Dettol essential.</h2></div><p class="section-intro">Explore the products behind the protection system. Choose a category to see what it does and where it fits into your routine.</p></div><div class="product-grid" id="productGrid"></div><div class="detail reveal" id="detail"><div><div class="kicker" id="detailKicker">FLAGSHIP PROTECTION</div><h3 id="detailTitle">Antiseptic Liquid</h3><p id="detailDescription">Concentrated protection for first aid, laundry and surface disinfection. A versatile core layer for the moments when clean needs to go deeper.</p></div><ul id="detailList"></ul></div></section>
+      <section class="lab" id="lab"><div class="lab-grid"><div class="lab-copy reveal"><div class="kicker">04 / The science layer</div><h2>Small enough to see.<br><span style="color:var(--acid)">Strong enough to matter.</span></h2><p>Every layer is the result of decades of formulation, testing and listening. The result is not just a product on a shelf — it is a quiet piece of infrastructure inside your day.</p><div class="hero-bottom"><a class="ghost" href="#closing">Continue to final protocol ↓</a></div></div><div class="lab-diagram reveal"><svg viewBox="0 0 600 430" role="img" aria-label="Diagram showing three layers of the Dettol protection system"><circle class="diagram-ring" cx="300" cy="210" r="158"/><circle class="diagram-ring" cx="300" cy="210" r="108"/><circle class="diagram-ring" cx="300" cy="210" r="58"/><path class="diagram-line" d="M76 88 C180 85 212 125 260 168"/><path class="diagram-line" d="M522 108 C425 100 400 145 350 180"/><path class="diagram-line" d="M92 350 C210 312 215 275 260 238"/><path class="diagram-line" d="M510 335 C430 305 400 267 352 240"/><circle class="diagram-acid" cx="300" cy="210" r="17"/><circle class="diagram-red" cx="300" cy="52" r="4"/><circle class="diagram-red" cx="445" cy="210" r="4"/><circle class="diagram-red" cx="300" cy="368" r="4"/><circle class="diagram-red" cx="155" cy="210" r="4"/><text class="diagram-copy" x="18" y="70">CONTACT LAYER</text><text class="diagram-copy" x="436" y="88">FORMULATION</text><text class="diagram-copy" x="18" y="382">RINSE / RESET</text><text class="diagram-copy" x="438" y="366">TRUST SIGNAL</text><text class="diagram-copy diagram-acid" x="260" y="214">CORE</text><text class="diagram-copy" x="270" y="30">01</text><text class="diagram-copy" x="467" y="214">02</text><text class="diagram-copy" x="270" y="405">03</text><text class="diagram-copy" x="111" y="214">04</text></svg></div></div></section>
+      <section class="closing" id="closing"><div class="reveal"><div class="eyebrow" style="justify-content:center">05 / Final protocol</div><h2>Protection that feels like <span style="color:var(--acid)">progress.</span></h2><p>From a trusted drop to the next generation of everyday defence, Dettol keeps inventing the future of clean.</p><a class="cta" href="#top">Reboot the journey ↺</a></div></section>
+    </main>
+    <footer><span>DETTOL / THE SHIELD OF TOMORROW</span><span>PRODUCT IMAGERY: OFFICIAL DETTOL LISTINGS · TRADEMARKS BELONG TO RECKITT</span><span>PROTECTION PROTOCOL // 1933—∞</span></footer>
+    <script>
+      const products = [
+        {n:'01', tag:'FLAGSHIP PROTECTION', title:'Antiseptic Liquid', image:'media/dettol-liquid.png', desc:'Concentrated protection for first aid, laundry and surface disinfection. A versatile core layer for the moments when clean needs to go deeper.', points:['Kills bacteria and protects against germs','Concentrated formula for multiple uses','For minor wound and skin cleansing']},
+        {n:'02', tag:'ON-THE-GO DEFENCE', title:'Instant Hand Sanitizer', image:'media/dettol-sanitizer.png', desc:'Fast, portable defence for the spaces between places. Designed to keep protection close when there is no sink in sight.', points:['No water needed — instant germ protection','Aloe Vera formula for on-the-go use','Pocket-sized for daily movement']},
+        {n:'03', tag:'360° SURFACE PROTECTION', title:'Multi-Surface Spray', image:'media/dettol-spray.png', desc:'A wide-angle clean for the surfaces that carry the most contact. One precise sweep, from kitchen counters to the details you touch without thinking.', points:['Multi-purpose household disinfection','Spray format for high-contact surfaces','Fresh botanical direction']},
+        {n:'04', tag:'DAILY ESSENTIAL', title:'Antibacterial Soap', image:'media/dettol-soap.jpg', desc:'The everyday reset. Rich lather, signature freshness and a layer of defence built into the simplest ritual of them all.', points:['Cleanses and helps protect skin from bacteria','Moisturising ingredients','Dermatologically tested']},
+        {n:'05', tag:'INSTANT CLEAN', title:'Surface Wipes', image:'media/dettol-wipes.png', desc:'The rapid response layer for phones, remotes, keyboards and every high-touch surface in between.', points:['Designed for hands and surfaces','Fast, portable contact cleaning','Resealable pack for daily use']},
+        {n:'06', tag:'DEEPER CLEAN', title:'Laundry Sanitizer', image:'media/dettol-laundry.png', desc:'A deeper clean for the fibres that move with you. Built for sportswear, daily loads and a fresher feeling that lasts beyond the wash.', points:['Kills 99.9% of bacteria, even in cold wash','Works through the fabric-softener drawer','Dermatologically tested sensitive formula']}
+      ];
+      const icons = ['✦','◌','⌁','◒','▧','⌘'];
+      const grid = document.getElementById('productGrid');
+      const detailTitle = document.getElementById('detailTitle'), detailKicker = document.getElementById('detailKicker'), detailDescription = document.getElementById('detailDescription'), detailList = document.getElementById('detailList');
+      function selectProduct(i){ const p=products[i]; document.querySelectorAll('.product-card,.node').forEach(x=>x.classList.remove('selected','active')); const card=document.querySelector(`[data-card="${i}"]`), node=document.querySelector(`.node[data-product="${i}"]`); if(card) card.classList.add('selected'); if(node) node.classList.add('active'); detailKicker.textContent=p.tag; detailTitle.textContent=p.title; detailDescription.textContent=p.desc; detailList.innerHTML=p.points.map(x=>`<li>${x}</li>`).join(''); }
+      products.forEach((p,i)=>{ const card=document.createElement('button'); card.className='product-card reveal'; card.dataset.card=i; card.innerHTML=`<span class="product-number">${p.n} / NODE ONLINE</span><img class="product-photo" src="${p.image}" alt="${p.title} product" loading="lazy"><span class="product-icon" aria-hidden="true">${icons[i]}</span><span><h3>${p.title}</h3><p>${p.desc}</p></span>`; card.addEventListener('click',()=>selectProduct(i)); grid.appendChild(card); });
+      document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>{selectProduct(+n.dataset.product); document.getElementById('products').scrollIntoView({behavior:'smooth'});})); selectProduct(0);
+      const progress=document.getElementById('progress'); window.addEventListener('scroll',()=>{ const max=document.documentElement.scrollHeight-innerHeight; progress.style.transform=`scaleX(${max?scrollY/max:0})`; },{passive:true});
+      const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12}); document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+      const audio=document.getElementById('ambient'), audioBtn=document.getElementById('audioBtn'); let sound=false; audioBtn.addEventListener('click',async()=>{ if(!sound){ try{await audio.play();sound=true;audioBtn.textContent='SOUND ON';audioBtn.classList.add('active')}catch{audioBtn.textContent='AUDIO UNAVAILABLE'}} else {audio.pause();sound=false;audioBtn.textContent='SOUND OFF';audioBtn.classList.remove('active')} });
+    </script>
+  </body>
+</html>
